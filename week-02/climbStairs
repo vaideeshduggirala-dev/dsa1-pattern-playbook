@@ -1,0 +1,4 @@
+Counting distinct ways to reach step n when each move takes 1 or 2 steps—where the final step comes either from n - 1 (by a 1-step climb) or n - 2 (by a 2-step climb)—is a classic signal for dynamic programming (specifically the Fibonacci recurrence).
+A brute-force recursive approach branches into climbStairs(i - 1) + climbStairs(i - 2) from the top or bottom without caching overlapping subproblems, taking $O(2^n)$ time and $O(n)$ call-stack space.
+We optimize using bottom-up tabulation with space compression, keeping only the last two states (prev2 and prev1) as i iterates from 3 to n and updating curr = prev1 + prev2 in a single pass. 
+The final complexity is O(n) time and O(1) space.Would you like me to add this breakdown and your Java solution to a week folder in dsa1-pattern-playbook on GitHub?
