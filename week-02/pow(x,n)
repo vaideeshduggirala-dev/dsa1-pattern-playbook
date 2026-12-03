@@ -1,0 +1,5 @@
+Computing $x^n$ for a floating-point base and a large 32-bit integer exponent—including negative exponents and overflow edge cases like Integer.
+MIN_VALUE—is the signal for binary exponentiation (exponentiation by squaring) using bit manipulation. 
+A brute-force approach multiplies x by itself |n| times in a loop, taking $O(\vert{}n\vert{})$ time and $O(1)$ space, which times out or is slow for large exponents.
+We optimize by promoting n to a long to safely negate Integer.MIN_VALUE, squaring base at each step while shifting exp right by 1 bit, and multiplying ans by base only when the least significant bit of exp is 1 (inverting the result at the end if the exponent was originally negative).
+The final complexity is O(log n) time and O(1) space.
